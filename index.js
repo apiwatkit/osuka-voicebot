@@ -1,8 +1,5 @@
 
 const { getCustomerById } = require("./src/customer-service");
-const { addToDoNotCall } = require("./src/do-not-call-service");
-
-addToDoNotCall("C001");
 
 const testCustomers = ["C001", "C005", "C008"];
 
