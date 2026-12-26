@@ -1,14 +1,19 @@
 
 const { loadCustomers } = require("./src/customer-loader");
+const { checkConsent } = require("./src/consent-guard");
 
-try {
-  const customers = loadCustomers();
+const customers = loadCustomers();
 
-  console.log("\nCustomer Headers:");
-  console.log(Object.keys(customers[0] || {}));
+console.log("OSUKA CONSENT GUARD TEST");
+console.log("========================");
 
-  console.log(customers);
+customers.forEach((customer) => {
+  const result = checkConsent(customer);
 
-} catch (error) {
-  console.error("ERROR:", error.message);
-}
+  console.log(
+    customer.customer_id,
+    customer.first_name_th,
+    result.status,
+    result.message
+  );
+});
