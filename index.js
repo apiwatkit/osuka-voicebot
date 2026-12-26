@@ -1,19 +1,18 @@
 
-const { loadCustomers } = require("./src/customer-loader");
-const { checkConsent } = require("./src/consent-guard");
+const { getCustomerById } = require("./src/customer-service");
+const { addToDoNotCall } = require("./src/do-not-call-service");
 
-const customers = loadCustomers();
+addToDoNotCall("C001");
 
-console.log("OSUKA CONSENT GUARD TEST");
-console.log("========================");
+const testCustomers = ["C001", "C005", "C008"];
 
-customers.forEach((customer) => {
-  const result = checkConsent(customer);
+for (const customerId of testCustomers) {
+  const result = getCustomerById(customerId);
 
-  console.log(
-    customer.customer_id,
-    customer.first_name_th,
-    result.status,
-    result.message
-  );
-});
+  console.log("\n========================");
+  console.log("Customer:", customerId);
+  console.log("Status:", result.status);
+  console.log("Call Allowed:", result.callAllowed);
+  console.log("Offer Allowed:", result.offerAllowed);
+  console.log("Message:", result.message);
+}

@@ -22,8 +22,6 @@ function loadCustomers() {
     trim: true
   });
 
-  console.log("Loaded customers:", customers.length);
-
   return customers;
 }
 
