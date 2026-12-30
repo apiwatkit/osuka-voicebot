@@ -4,7 +4,8 @@
   "description": "AI Voicebot ภาษาไทยที่โทรออกไปแนะนำสินค้า OSUKA รุ่น OCPS427-D1",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test",
+    "build:client": "esbuild public/app.js --bundle --format=iife --outfile=public/bundle.js"
   },
   "repository": {
     "type": "git",
@@ -19,6 +20,14 @@
   },
   "homepage": "https://github.com/apiwatkit/osuka-voicebot#readme",
   "dependencies": {
-    "csv-parse": "^7.0.3"
+    "@google/genai": "^3.12.0",
+    "@vapi-ai/server-sdk": "^3.0.0",
+    "@vapi-ai/web": "^3.1.1",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }

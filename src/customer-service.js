@@ -1,78 +1,49 @@
-
 const { loadCustomers } = require("./customer-loader");
-const { checkConsent } = require("./consent-guard");
+const { checkConsent } = require("./guard/consent-guard");
+const { checkHaveProduct } = require("./guard/product-guard");
 const { isDoNotCall } = require("./do-not-call-service");
+const { CONSENT_ENUM } = require("./enum/consent.enum");
 
-function getCustomerById(customerId) {
-  const customers = loadCustomers();
+function createCustomerService(dependencies = {}) {
+  const loadCustomersFn = dependencies.loadCustomers || loadCustomers;
+  const checkConsentFn = dependencies.checkConsent || checkConsent;
+  const checkHaveProductFn = dependencies.checkHaveProduct || checkHaveProduct;
+  const isDoNotCallFn = dependencies.isDoNotCall || isDoNotCall;
 
-  const customer = customers.find(
-    (item) => item.customer_id === customerId
-  );
+  function getCustomerById(customerId) {
+    const customers = loadCustomersFn();
 
-  if (!customer) {
+    const customer = customers.find((item) => item.customer_id === customerId);
+
+    if (!customer) {
+      throw new Error(`Customer not found: ${customerId}`);
+    }
+
+    const haveProduct = checkHaveProductFn(customer);
+
+    if (isDoNotCallFn(customerId)) {
+      return {
+        customer,
+        consent: CONSENT_ENUM.DO_NOT_CALL,
+        haveProduct,
+      };
+    }
+
+    const consent = checkConsentFn(customer);
+
     return {
-      success: false,
-      callAllowed: false,
-      offerAllowed: false,
-      status: "CUSTOMER_NOT_FOUND"
-    };
-  }
-
-  if (isDoNotCall(customerId)) {
-    return {
-      success: false,
       customer,
-      callAllowed: false,
-      offerAllowed: false,
-      status: "DO_NOT_CALL",
-      message: "ลูกค้าขอหยุดการติดต่อ"
+      consent,
+      haveProduct,
     };
   }
 
-  const consent = checkConsent(customer);
-
-  if (consent.status === "DO_NOT_CALL") {
-    return {
-      success: false,
-      customer,
-      callAllowed: false,
-      offerAllowed: false,
-      status: "DO_NOT_CALL",
-      message: consent.message
-    };
-  }
-
-  if (consent.status === "NEED_PERMISSION") {
-    return {
-      success: true,
-      customer,
-      callAllowed: true,
-      offerAllowed: false,
-      status: "NEED_PERMISSION",
-      message: "โทรเพื่อขออนุญาตก่อนเสนอขายเท่านั้น"
-    };
-  }
-
-  if (consent.status !== "ALLOWED") {
-    return {
-      success: false,
-      customer,
-      callAllowed: false,
-      offerAllowed: false,
-      status: consent.status,
-      message: consent.message
-    };
-  }
-
-  return {
-    success: true,
-    customer,
-    callAllowed: true,
-    offerAllowed: true,
-    status: "READY_TO_CALL",
-    message: "ลูกค้าพร้อมสำหรับการโทร"
-  };
+  return { getCustomerById };
 }
 
-module.exports = { getCustomerById };
+const defaultService = createCustomerService();
+
+module.exports = {
+  createCustomerService,
+  getCustomerById: defaultService.getCustomerById,
+};

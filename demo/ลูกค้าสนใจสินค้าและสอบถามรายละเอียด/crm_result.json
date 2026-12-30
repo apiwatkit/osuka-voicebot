@@ -1,0 +1,10 @@
+[
+  {
+    "customer_id": "C001",
+    "outcome": "NOT_NOW",
+    "product_offered": "OCPS427-D1",
+    "notes": "ลูกค้าสะดวกคุย แต่วันนี้ยังไม่ซื้อ ขอพิจารณาก่อน",
+    "received_at": "2026-12-30 16:30:55",
+    "id": 4
+  }
+]

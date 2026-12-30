@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSUKA Voicebot Demo</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>OSUKA AI Voicebot</h1>
+      <p>Thai Outbound Sales Assistant Demo</p>
+
+      <section class="call-panel">
+        <label for="customer-select">เลือกลูกค้าสำหรับทดสอบ</label>
+
+        <select id="customer-select">
+          <option value="">กำลังโหลดข้อมูลลูกค้า...</option>
+        </select>
+
+        <div id="customer-info">
+          <p>Customer ID: -</p>
+          <p>ชื่อลูกค้า: -</p>
+          <p>Consent: -</p>
+          <p>Have Product: -</p>
+          <p>สถานะการโทร: -</p>
+        </div>
+
+        <div id="status">พร้อมทดสอบ</div>
+
+        <button id="start-call" disabled>เริ่มสนทนา</button>
+        <button id="end-call" disabled>จบการสนทนา</button>
+      </section>
+
+      <section class="transcript-panel">
+        <h2>บทสนทนา</h2>
+        <div id="transcript">
+          <p>บทสนทนาจะแสดงที่นี่</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/bundle.js"></script>
+  </body>
+</html>

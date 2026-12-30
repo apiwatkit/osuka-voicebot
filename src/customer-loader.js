@@ -1,13 +1,9 @@
-
 const fs = require("fs");
 const path = require("path");
 const { parse } = require("csv-parse/sync");
 
 function loadCustomers() {
-  const filePath = path.join(
-    __dirname,
-    "../data/ssw_customers_synthetic.csv"
-  );
+  const filePath = path.join(__dirname, "../ssw_customers_synthetic.csv");
 
   if (!fs.existsSync(filePath)) {
     throw new Error("Customer CSV file not found!");
@@ -19,7 +15,7 @@ function loadCustomers() {
     columns: true,
     skip_empty_lines: true,
     bom: true,
-    trim: true
+    trim: true,
   });
 
   return customers;
